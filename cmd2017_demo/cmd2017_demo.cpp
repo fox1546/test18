@@ -1,4 +1,5 @@
-﻿#include <winsock2.h>
+﻿#define NOMINMAX
+#include <winsock2.h>
 #include <ws2tcpip.h>
 #include <iostream>
 #include <string>
@@ -949,7 +950,7 @@ void handleClient(SOCKET clientSocket) {
 
     if (methodEnd == std::string::npos || pathEnd == std::string::npos) {
         std::string response = buildResponse("Bad Request", "text/plain", 400);
-        send(clientSocket, response.c_str(), response.length(), 0);
+        send(clientSocket, response.c_str(), (int)response.length(), 0);
         closesocket(clientSocket);
         return;
     }
@@ -1020,7 +1021,7 @@ void handleClient(SOCKET clientSocket) {
         response = buildResponse(content, "text/html", 404);
     }
 
-    send(clientSocket, response.c_str(), response.length(), 0);
+    send(clientSocket, response.c_str(), (int)response.length(), 0);
     closesocket(clientSocket);
 }
 
